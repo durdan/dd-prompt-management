@@ -1,19 +1,15 @@
-export interface User {
-  id: string
-  name: string
-  email: string
-  avatar?: string
+export interface Prompt {
+  id: string;
+  title: string;
+  content: string;
+  author: string;
+  votes: number;
+  userVote?: 'up' | 'down' | null;
+  createdAt: Date;
+  rank?: number;
 }
 
-export interface ApiResponse<T = any> {
-  data: T
-  message: string
-  success: boolean
+export interface VoteAction {
+  promptId: string;
+  voteType: 'up' | 'down';
 }
-
-export interface PageProps {
-  params: { [key: string]: string }
-  searchParams: { [key: string]: string | string[] | undefined }
-}
-
-export type Theme = 'light' | 'dark' | 'system'
